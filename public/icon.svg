@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Daily Path logo">
+  <rect width="128" height="128" rx="28" fill="#3c6e5b" />
+  <path
+    d="M28 96 C46 78, 52 56, 68 42 C82 30, 94 34, 100 28"
+    fill="none"
+    stroke="#f6f5f0"
+    stroke-width="10"
+    stroke-linecap="round"
+  />
+  <path
+    d="M54 58 C44 48, 44 34, 58 30 C64 42, 62 52, 54 58 Z"
+    fill="#d8e7dc"
+  />
+  <path
+    d="M74 72 C86 64, 96 68, 96 80 C84 84, 78 80, 74 72 Z"
+    fill="#d8e7dc"
+  />
+  <circle cx="96" cy="28" r="6" fill="#f3d9a4" />
+</svg>

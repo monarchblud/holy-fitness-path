@@ -1,0 +1,306 @@
+/* Dedicated Rose Orb Screen & Holographic Search Panel */
+
+.rose-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rose-shell {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 1220px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem 1rem 0.9rem;
+  gap: 0.65rem;
+  min-height: 0;
+}
+
+.rose-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.rose-title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.rose-stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (min-width: 940px) {
+  .rose-stage.with-holo {
+    grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+  }
+}
+
+.rose-center-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.rose-orb-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.rose-orb-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.rose-orb-canvas {
+  width: clamp(190px, 28vh, 270px);
+  height: clamp(190px, 28vh, 270px);
+  display: block;
+}
+
+.rose-orb-status {
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.rose-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.rose-orb-status.status-disconnected .rose-status-dot {
+  background: var(--text-muted);
+}
+
+.rose-orb-status.status-thinking .rose-status-dot {
+  background: var(--gold);
+}
+
+.rose-orb-status.status-speaking .rose-status-dot {
+  background: var(--violet);
+}
+
+.rose-interim {
+  font-size: 0.88rem;
+  color: var(--accent-text);
+  font-style: italic;
+  text-align: center;
+}
+
+.rose-status-error {
+  font-size: 0.84rem;
+  color: var(--caution-ink);
+  background: var(--caution-bg);
+  border: 1px solid var(--caution-border);
+  border-radius: var(--radius-sm);
+  padding: 0.35rem 0.7rem;
+  max-width: 680px;
+}
+
+.rose-transcript {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.45rem 0.25rem;
+  min-height: 80px;
+}
+
+.rose-msg {
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  max-width: 92%;
+  flex-shrink: 0;
+}
+
+.rose-msg.user {
+  align-self: flex-end;
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.rose-msg.assistant {
+  align-self: flex-start;
+}
+
+.rose-msg-origin {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.rose-msg p {
+  color: var(--text);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.rose-quick-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: 740px;
+  flex-shrink: 0;
+}
+
+/* Holographic Results Panel */
+.rose-holo-panel {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-elevated);
+  box-shadow: var(--glow-rank), var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 46vh;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+@media (min-width: 940px) {
+  .rose-holo-panel {
+    max-height: 100%;
+  }
+}
+
+.rose-holo-panel.expanded {
+  position: fixed;
+  inset: 4.1rem 1rem 5.4rem 1rem;
+  z-index: 70;
+  max-height: none;
+}
+
+.rose-holo-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.75rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.rose-holo-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.85rem 0.9rem;
+}
+
+.rose-holo-result {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.72rem;
+  background: var(--surface-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* Bottom control dock */
+.rose-dock {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.rose-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.rose-text-input {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Discreet Settings Drawer */
+.rose-settings-drawer {
+  position: fixed;
+  top: 3.6rem;
+  right: 1rem;
+  bottom: 5.5rem;
+  width: min(390px, calc(100vw - 2rem));
+  overflow-y: auto;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+  padding: 1rem;
+  z-index: 72;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+/* Light performance mode disables expensive blurs and animated glows */
+:root[data-perf='light'] .card,
+:root[data-perf='light'] .card-subtle,
+:root[data-perf='light'] .sidebar,
+:root[data-perf='light'] .mobile-header,
+:root[data-perf='light'] .mobile-nav,
+:root[data-perf='light'] .rose-msg,
+:root[data-perf='light'] .rose-holo-panel {
+  backdrop-filter: none !important;
+}
+
+@media (max-width: 520px) {
+  .rose-orb-canvas {
+    width: 168px;
+    height: 168px;
+  }
+  .rose-quick-chips {
+    max-height: 76px;
+    overflow-y: auto;
+  }
+  .rose-shell {
+    padding: 0.55rem 0.65rem 0.65rem;
+  }
+}

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Information — Daily Path</title>
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0b1021;
+        --surface: rgba(20, 29, 48, 0.92);
+        --border: rgba(148, 179, 184, 0.24);
+        --text: #edf2f7;
+        --muted: #b0c2c9;
+        --accent: #63d2bc;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(circle at 18% 12%, rgba(92, 68, 150, 0.34), transparent 45%),
+          linear-gradient(165deg, #0b1021 0%, #122032 55%, #0e2426 100%);
+        color: var(--text);
+        line-height: 1.65;
+        min-height: 100vh;
+        padding: 2rem 1rem 4rem;
+      }
+      main {
+        max-width: 780px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 2rem 1.6rem;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.36);
+      }
+      h1 { margin: 0 0 0.4rem; font-size: 1.9rem; font-family: Georgia, serif; }
+      h2 { margin: 1.8rem 0 0.5rem; font-size: 1.2rem; color: var(--accent); }
+      p, li { color: var(--muted); }
+      strong { color: var(--text); }
+      code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 0.12rem 0.38rem;
+        border-radius: 6px;
+        color: var(--text);
+      }
+      a { color: var(--accent); }
+      .back {
+        display: inline-block;
+        margin-bottom: 1.2rem;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .meta { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.2rem; }
+      ul { padding-left: 1.25rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="./">&larr; Back to Daily Path</a>
+      <h1>Privacy Information</h1>
+      <p class="meta">Daily Path v1.1.0 &bull; Effective Date: December 28, 2026</p>
+
+      <p>
+        <strong>Daily Path</strong> is a calm, offline-ready personal growth web application.
+        Every visitor starts with a fresh, independent experience stored locally inside their own
+        browser. There are no accounts, ads, third-party analytics trackers, or hidden uploads.
+      </p>
+
+      <h2>1. What Data Is Stored (and Where)</h2>
+      <ul>
+        <li>
+          <strong>Stored locally on your device only:</strong> your display name, quests, completed
+          quests, XP/levels, quiz results, study sessions, hobbies, movement preferences/logs/routines,
+          30-Day Practice Journal, optional skin-comfort check-ins, private reflections, saved
+          memories, Rose conversation history, themes, and wallpapers.
+        </li>
+        <li>
+          <strong>Browser-specific storage:</strong> Progress is saved in browser
+          <code>localStorage</code> and is specific to your <strong>browser and website address</strong>.
+          Clearing browser data, switching devices, or opening the site in a different browser starts
+          a separate copy. Use <strong>Settings &rarr; Export backup (.json)</strong> to transfer or
+          keep backups.
+        </li>
+        <li>
+          <strong>Not encrypted at rest:</strong> Standard browser <code>localStorage</code> is not
+          encrypted. Avoid storing sensitive secrets inside notes, and protect access to your device
+          or browser profile.
+        </li>
+      </ul>
+
+      <h2>2. Camera &amp; Microphone (Always Optional)</h2>
+      <ul>
+        <li>
+          <strong>Optional Live Camera Mirror (Private Wellness):</strong> Only opens when you
+          explicitly ask and accept your browser’s permission prompt. Video plays strictly in memory
+          and stops immediately when you click <strong>Stop camera</strong>, switch tabs, or leave
+          the page. Daily Path <strong>never</strong> captures, stores, scores, diagnoses, or
+          uploads camera images or video.
+        </li>
+        <li>
+          <strong>Optional Microphone (Rose voice input):</strong> Only used if you grant permission.
+          Daily Path works completely in text-only mode if denied or unavailable.
+        </li>
+      </ul>
+
+      <h2>3. External Services &amp; Rose AI</h2>
+      <ul>
+        <li>
+          <strong>Default public web mode:</strong> Rose runs in built-in <strong>Local Rule Mode</strong>
+          directly in your browser with zero server dependency and zero API cost.
+        </li>
+        <li>
+          <strong>Weather lookups (optional):</strong> When you explicitly ask Rose for weather, your
+          city query is sent to the open <a href="https://open-meteo.com/" rel="noopener noreferrer">Open-Meteo</a> API.
+        </li>
+        <li>
+          <strong>External educational links:</strong> Clicking NHS, ACE, AAD, or AAP tutorial links
+          opens those third-party websites under their own privacy policies.
+        </li>
+        <li>
+          <strong>Optional self-hosted AI backend:</strong> Advanced Gemini AI text/live features are
+          only active if you run your own private backend server with your own API key. The public
+          Daily Path website never embeds or distributes private AI credentials, and private skin
+          notes/journals are excluded from AI context unless you explicitly opt in.
+        </li>
+      </ul>
+
+      <h2>4. Health, Skin &amp; Safety Limits</h2>
+      <p>
+        Daily Path is <strong>not a medical device</strong> and never diagnoses skin or health
+        conditions, scores attractiveness/symmetry/body shape, or prescribes calorie/weight targets
+        or exercises to reshape your face or body. Always stop movement for pain, dizziness,
+        tingling, or numbness and consult a pharmacist, GP, pediatrician, or dermatologist for
+        persistent concerns.
+      </p>
+
+      <h2>5. Managing or Deleting Your Data</h2>
+      <p>
+        Open <strong>Settings &rarr; Data, backups &amp; privacy</strong> inside Daily Path anytime to
+        export a <code>.json</code> backup, restore a backup, create/remove independent local
+        profiles, or permanently delete all local data from your browser.
+      </p>
+
+      <h2>6. Honest Security Statement</h2>
+      <p>
+        No web application can be guaranteed impossible to hack or immune to device compromise.
+        Please keep your browser and device updated and export periodic backups of progress you want
+        to keep.
+      </p>
+    </main>
+  </body>
+</html>
